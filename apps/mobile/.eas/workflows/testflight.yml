@@ -1,0 +1,24 @@
+# Yalnız Ahmet'in fork'unda: testflight dalına push -> iOS build -> TestFlight (PO grubu).
+name: TestFlight
+
+on:
+  push:
+    branches: ['testflight']
+
+jobs:
+  build_ios:
+    name: iOS build
+    type: build
+    params:
+      platform: ios
+      profile: testflight
+
+  testflight:
+    name: TestFlight'a gönder
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: testflight
+      internal_groups:
+        - PO
