@@ -1,9 +1,6 @@
-# Yalnız Ahmet'in fork'unda: testflight dalına push -> iOS build -> TestFlight (PO grubu).
-name: TestFlight
-
-on:
-  push:
-    branches: ['testflight']
+# Push tetiği kapalı: otomatik akış artık .github/workflows/testflight.yml'de (GitHub Actions).
+# Gerekirse elle: npx eas-cli@latest workflow:run .eas/workflows/testflight.yml
+name: TestFlight (EAS, elle)
 
 jobs:
   build_ios:
